@@ -51,12 +51,13 @@ label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--mu
 .sec{display:flex;flex-direction:column;gap:10px}
 
 /* header */
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.head>div{min-width:0}
-.title{font-size:clamp(1.45rem,7vw,1.75rem);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;}
+.head{display:flex;flex-direction:column;gap:6px}
+.head-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.head-top .eyebrow{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title{font-size:clamp(1.5rem,7.4vw,1.9rem);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;}
 .title i{color:var(--orange);font-style:normal}
-.daypill{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 14px;font-weight:600;font-size:.95rem;white-space:nowrap;border:none}
-.daypill .dot{width:11px;height:11px;border-radius:50%;background:var(--orange)}
+.daypill{display:flex;align-items:center;gap:6px;flex:none;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:.82rem;white-space:nowrap;border:none}
+.daypill .dot{width:8px;height:8px;border-radius:50%;background:var(--orange)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg button{font-weight:600;font-size:.95rem;padding:10px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -195,8 +196,8 @@ dialog::backdrop{background:rgba(23,20,15,.55)}
 
 <div class="wrap" id="app">
   <header class="head">
-    <div><div class="eyebrow" id="countdown">Faltam 100 dias</div><h1 class="title">Mozão<br>Saudável<i>.</i></h1></div>
-    <button class="daypill" id="daypill" type="button" aria-label="Abrir ajustes"><span class="dot"></span><span id="day-n">Dia 1</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <div class="head-top"><div class="eyebrow" id="countdown">Faltam 100 dias</div><button class="daypill" id="daypill" type="button" aria-label="Abrir ajustes"><span class="dot"></span><span id="day-n">Dia 1</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
+    <h1 class="title">Mozão Saudável<i>.</i></h1>
   </header>
   <div class="seg" id="seg"></div>
   <nav class="tabs" aria-label="Seções">
@@ -560,7 +561,7 @@ let calMonth = null;
 function render(){
   const now = new Date(), k = keyOf(now), p = profile(), day = dayDoc(k);
   const dn = Math.max(1, dayDiff(PLAN_START, now)+1), left = Math.max(0, dayDiff(now, GRAD));
-  $("#day-n").textContent = k<"2026-11-30" ? "Começa amanhã" : "Dia "+dn; $("#countdown").textContent = left ? "Faltam "+left+(left>1?" dias":" dia")+" · 10/03" : "É hoje! 🎓";
+  $("#day-n").textContent = k<"2026-11-30" ? "Amanhã" : "Dia "+dn; $("#countdown").textContent = left ? "Faltam "+left+(left>1?" dias":" dia")+" · 10/03" : "É hoje! 🎓";
   // profile switch
   const seg=$("#seg"); seg.innerHTML="";
   Object.keys(Object.assign({},DEFAULT_PROFILES,profiles)).slice(0,2).forEach(id=>{ const b=document.createElement("button"); b.type="button";
