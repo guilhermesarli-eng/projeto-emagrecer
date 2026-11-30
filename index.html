@@ -328,7 +328,20 @@ dialog::backdrop{background:rgba(23,20,15,.55)}
   </section>
 
   <section id="tab-lemb" hidden>
-    <div class="sec"><h2>Lembretes no iPhone</h2>
+    <div class="sec"><h2>Notificações do app</h2>
+      <div class="card" id="push-card">
+        <p style="margin:0">O app te avisa sozinho: água, besteira, remédio do cabelo e a mensagem do dia, sempre com a frase.</p>
+        <ol class="steps">
+          <li>Abra o app pelo <b>ícone da tela de início</b> (não pelo Safari).</li>
+          <li>Toque em <b>Ativar notificações</b> e permita.</li>
+          <li>Toque em <b>Copiar código</b> e cole no GitHub (passo a passo que te mandei no chat).</li>
+        </ol>
+        <div class="row"><button type="button" class="orange" id="push-on">Ativar notificações</button><button type="button" id="push-test">Testar aqui</button></div>
+        <span class="muted" style="font-size:.88rem" id="push-state"></span>
+        <div class="copy" id="push-box" hidden><span class="t" id="push-sub" style="font-size:.72rem;font-family:ui-monospace,Menlo,monospace"></span><button type="button" data-copy-id="push-sub">Copiar código</button></div>
+      </div>
+    </div>
+    <div class="sec"><h2>Plano B: Atalhos do iPhone</h2>
       <div class="card">
         <p style="margin:0">Cada lembrete é uma automação no app <b>Atalhos</b>. Faz uma vez e roda todo dia sozinho.</p>
         <ol class="steps">
@@ -757,6 +770,36 @@ document.addEventListener("click", e=>{ const b=e.target.closest("[data-copy-id]
   const sel=()=>{ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Texto selecionado: toque em Copiar"); };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(done).catch(sel); else sel(); });
 
+
+/* ---------- push ---------- */
+const VAPID_PUBLIC = "BMZmq-BAYt-LHxsT7n29pj_aCzehsRGRPk3udFYm2xgeIazte2_muhXjN49vReNuwhq79DUMIXsKXglUiJUp2Ic";
+function b64u(s){ const p="=".repeat((4-s.length%4)%4); const b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/")); return Uint8Array.from(b,c=>c.charCodeAt(0)); }
+function pushState(t){ $("#push-state").textContent=t; }
+function pushSupported(){ return ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window); }
+async function showSub(sub){ if(!sub) return; $("#push-sub").textContent = JSON.stringify(sub); $("#push-box").hidden=false; }
+async function initPush(){
+  if(!pushSupported()){ pushState("Aqui não dá pra ativar. Use o app instalado pelo link do GitHub, aberto pelo ícone da tela de início (iOS 16.4 ou mais novo)."); $("#push-on").disabled=true; $("#push-test").disabled=true; return; }
+  try{ const reg=await navigator.serviceWorker.ready; const sub=await reg.pushManager.getSubscription();
+    if(sub){ pushState("Notificações ativadas neste iPhone ✓"); showSub(sub); $("#push-on").textContent="Mostrar código de novo"; }
+    else pushState(Notification.permission==="denied" ? "Notificações bloqueadas. Ative em Ajustes → Notificações → Mozão Saudável." : "Ainda não ativado.");
+  }catch(e){ pushState("Ainda não ativado."); }
+}
+$("#push-on").onclick=async()=>{
+  try{
+    const perm = await Notification.requestPermission();
+    if(perm!=="granted"){ pushState("Você não permitiu. Ative em Ajustes → Notificações → Mozão Saudável."); return; }
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(VAPID_PUBLIC)});
+    pushState("Ativado ✓ Agora copie o código abaixo e cole no GitHub."); showSub(sub);
+  }catch(e){ pushState("Não consegui ativar: "+(e&&e.message||e)+". Confira se abriu pelo ícone da tela de início."); }
+};
+$("#push-test").onclick=async()=>{
+  try{ if(Notification.permission!=="granted"){ pushState("Ative as notificações primeiro."); return; }
+    const reg=await navigator.serviceWorker.ready; await reg.showNotification("Mozão Saudável 💧",{body:"Teste ok! "+MOTTO, icon:"icon-192.png"}); }
+  catch(e){ pushState("Teste falhou: "+(e&&e.message||e)); }
+};
+
 function showTab(t){ ["hoje","plano","prog","lemb"].forEach(x=>{ $("#tab-"+x).hidden = x!==t; });
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-current", b.dataset.tab===t?"page":"false"));
   $(".cta").hidden = t!=="hoje"; }
@@ -767,7 +810,7 @@ let lastKey=keyOf(new Date()); setInterval(()=>{ const k=keyOf(new Date()); if(k
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) render(); });
 syncMsg("Salvando neste aparelho…", false);
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
-render(); connectDb();
+render(); connectDb(); initPush();
 })();
 </script>
 

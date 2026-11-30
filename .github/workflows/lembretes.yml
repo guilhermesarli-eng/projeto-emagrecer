@@ -1,0 +1,55 @@
+name: Lembretes
+
+# Horários em UTC (Brasília = UTC-3). Minutos quebrados ajudam o GitHub a não atrasar.
+on:
+  schedule:
+    - cron: "3 10 * * *"   # 07:03 mensagem do dia
+    - cron: "3 13 * * *"   # 10:03 água
+    - cron: "3 15 * * *"   # 12:03 água + almoço
+    - cron: "3 17 * * *"   # 14:03 água
+    - cron: "33 18 * * *"  # 15:33 sem besteira
+    - cron: "33 19 * * *"  # 16:33 água
+    - cron: "3 21 * * *"   # 18:03 água + treino
+    - cron: "3 23 * * *"   # 20:03 água
+    - cron: "3 0 * * *"    # 21:03 último copo + cozinha fechada
+    - cron: "3 1 * * *"    # 22:03 remédio do cabelo
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: "Qual lembrete enviar agora"
+        type: choice
+        default: teste
+        options: [teste, manha, agua, besteira, remedio]
+
+permissions:
+  contents: write
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save web-push@3.6.7
+      - name: Enviar notificação
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+          CRON: ${{ github.event.schedule }}
+          TIPO: ${{ inputs.tipo }}
+        run: node scripts/enviar.mjs
+      # Repositórios públicos param os agendamentos após 60 dias sem commits.
+      # Toda segunda de manhã registra um "estou vivo" para manter os lembretes até março.
+      - name: Manter agendamento ativo
+        if: github.event.schedule == '3 10 * * *'
+        run: |
+          if [ "$(TZ=America/Sao_Paulo date +%u)" = "1" ]; then
+            TZ=America/Sao_Paulo date > scripts/ultima-execucao.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add scripts/ultima-execucao.txt
+            git commit -m "Mantém lembretes ativos" || true
+            git push || true
+          fi
