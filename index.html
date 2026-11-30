@@ -8,10 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Projeto Terno</title>
+<title>Projeto Mozão Saudável</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Projeto Terno">
+<meta name="apple-mobile-web-app-title" content="Mozão Saudável">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
@@ -53,7 +53,7 @@ label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--mu
 /* header */
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .head>div{min-width:0}
-.title{font-size:2.35rem;line-height:.95;letter-spacing:-.01em;text-transform:uppercase}
+.title{font-size:clamp(1.55rem,7.4vw,2.35rem);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;font-stretch:112%}
 .title i{color:var(--orange);font-style:normal}
 .daypill{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 16px;font-weight:600;font-size:1.05rem;white-space:nowrap;border:none}
 .daypill .dot{width:11px;height:11px;border-radius:50%;background:var(--orange)}
@@ -189,13 +189,13 @@ ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
 dialog{border:none;border-radius:28px;background:var(--bg);color:var(--ink);padding:22px;width:min(520px,calc(100vw - 24px));max-height:85vh}
 dialog::backdrop{background:rgba(23,20,15,.55)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:9;max-width:calc(100vw - 32px)}
-@media (max-width:380px){.title{font-size:1.9rem}.big{font-size:3.1rem}.ring{width:96px;height:96px}.ach{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:380px){.big{font-size:3.1rem}.ring{width:96px;height:96px}.ach{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <div class="wrap" id="app">
   <header class="head">
-    <div><div class="eyebrow" id="countdown">Faltam 100 dias</div><h1 class="title">Projeto<br>Terno<i>.</i></h1></div>
+    <div><div class="eyebrow" id="countdown">Faltam 100 dias</div><h1 class="title">Mozão<br>Saudável<i>.</i></h1></div>
     <button class="daypill" id="daypill" type="button" aria-label="Abrir ajustes"><span class="dot"></span><span id="day-n">Dia 1</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   </header>
   <div class="seg" id="seg"></div>
@@ -216,7 +216,7 @@ dialog::backdrop{background:rgba(23,20,15,.55)}
       </div>
       <div class="big num"><span id="k-out" style="font-size:inherit;color:inherit;margin:0">0</span><span>kcal</span></div>
       <div class="tiles">
-        <div class="tile dk"><span class="eyebrow">Gasto base</span><b class="num" id="k-base">0</b></div>
+        <div class="tile dk"><span class="eyebrow">Taxa basal</span><b class="num" id="k-base">0</b></div>
         <div class="tile lm"><span class="eyebrow">Treinos</span><b class="num" id="k-train">+0</b></div>
         <div class="tile ink" style="grid-column:1/-1"><span class="eyebrow" style="color:rgba(255,255,255,.6)">Comeu hoje</span><div class="row between"><b class="num" id="k-in">0</b><button type="button" class="chip" id="add-food-hero" style="background:var(--lime);color:var(--ink);border:none">+ Comida</button></div></div>
       </div>
@@ -279,7 +279,7 @@ dialog::backdrop{background:rgba(23,20,15,.55)}
         <div class="hist num" id="whist"></div>
       </div>
     </div>
-    <p class="foot">Projeto Terno · registro pessoal</p>
+    <p class="foot">Projeto Mozão Saudável · registro pessoal</p>
   </section>
 
   <section id="tab-plano" hidden>
@@ -317,10 +317,9 @@ dialog::backdrop{background:rgba(23,20,15,.55)}
     <div class="sec"><h2>Últimos 14 dias</h2><div class="card" style="overflow-x:auto;padding:14px"><table class="num" id="hist" style="width:100%;border-collapse:collapse;font-size:.88rem"></table></div></div>
     <div class="sec" id="settings"><h2>Ajustes do perfil</h2>
       <div class="card">
-        <div class="row"><label for="s-name">Nome<input id="s-name" type="text"></label><label for="s-sex">Sexo<select id="s-sex"><option value="m">Masculino</option><option value="f">Feminino</option></select></label></div>
-        <div class="row"><label for="s-age">Idade<input id="s-age" type="number" inputmode="numeric"></label><label for="s-height">Altura (cm)<input id="s-height" type="number" inputmode="numeric"></label></div>
+        <div class="row"><label for="s-name">Nome<input id="s-name" type="text"></label><label for="s-base">Taxa basal (kcal)<input id="s-base" type="number" inputmode="numeric"></label></div>
         <div class="row"><label for="s-start">Peso inicial (kg)<input id="s-start" type="number" step="0.1" inputmode="decimal"></label><label for="s-goal">Meta (kg)<input id="s-goal" type="number" step="0.1" inputmode="decimal"></label></div>
-        <div class="row"><label for="s-water">Meta de água (ml)<input id="s-water" type="number" step="250" inputmode="numeric"></label><label for="s-base">Gasto base (kcal)<input id="s-base" type="number" inputmode="numeric" placeholder="automático"></label></div>
+        <div class="row"><label for="s-water">Meta de água (ml)<input id="s-water" type="number" step="250" inputmode="numeric"></label></div>
         <span class="muted" style="font-size:.85rem" id="s-base-hint"></span>
         <button class="black" id="s-save" type="button">Salvar ajustes</button>
       </div>
@@ -448,7 +447,7 @@ const MSGS = {
 };
 function dailyMessage(k, name){
   const d = parseKey(k), ph = phaseOf(k);
-  const special = {"2026-11-30":"Dia 1. Hoje começa a virada de chave. Bora mostrar pra você mesmo que é sério.",
+  const special = {"2026-11-29":"Amanhã começa. Hoje à noite: separa a roupa de treino, enche a garrafa d'água e dorme cedo.","2026-11-30":"Dia 1. Hoje começa a virada de chave. Bora mostrar pra você mesmo que é sério.",
     "2026-12-24":"Feliz Natal! Aproveita a ceia com a família. Amanhã a gente retoma, sem drama.",
     "2026-12-31":"Último dia do ano. Fecha 2026 orgulhoso do que você começou.",
     "2027-01-01":"Feliz Ano Novo! Hoje é dia de descansar e beber muita água. Amanhã é dia de dieta.",
@@ -461,7 +460,7 @@ function dailyMessage(k, name){
   return (name? name.split(" ")[0]+", ":"") + m.charAt(0).toLowerCase() + m.slice(1);
 }
 const REMINDERS = [
-  ["07:00","Bom dia! Hoje é dia de dieta. Abre o Projeto Terno e vê a missão do dia. "+MOTTO],
+  ["07:00","Bom dia! Hoje é dia de dieta. Abre o Mozão Saudável e vê a missão do dia. "+MOTTO],
   ["10:00","Hora da água 💧 1 copo agora. "+MOTTO],
   ["12:00","Antes do almoço: 1 copo d'água e prato com metade salada. "+MOTTO],
   ["14:00","Água! Já bateu 1 litro hoje? "+MOTTO],
@@ -475,8 +474,8 @@ const REMINDERS = [
 
 /* ---------- data ---------- */
 const DEFAULT_PROFILES = {
-  gui:{name:"Gui", sex:"m", age:28, height:175, start:83, goal:75.5, water:3000, base:null},
-  liz:{name:"Liz", sex:"f", age:26, height:163, start:65, goal:60, water:2500, base:null}
+  gui:{name:"Gui", start:83, goal:75.5, water:3000, base:1867},
+  liz:{name:"Liz", start:65, goal:60, water:2500, base:1367}
 };
 let profiles = lsGet("pt_profiles", {});
 let days = lsGet("pt_days", {});
@@ -530,9 +529,7 @@ function lastWeight(upTo){
   return best ? +best.weight : profile().start;
 }
 function baseBurn(k){
-  const p = profile(); if(p.base) return +p.base;
-  const w = lastWeight(k);
-  return Math.round((10*w + 6.25*p.height - 5*p.age + (p.sex==="f"?-161:5))*1.25);
+  const p = profile(); return +(p.base || (DEFAULT_PROFILES[pid]||DEFAULT_PROFILES.gui).base || 1867);
 }
 function trainKcal(t, k){ const a = ACTIVITIES[t.type]||ACTIVITIES.outro; return t.kcal!=null ? +t.kcal : Math.round(a.met * lastWeight(k) * (t.min/60)); }
 function dayStats(v){ const k=v.date; const ik=(v.foods||[]).reduce((s,f)=>s+(+f.kcal||0),0), tk=(v.trains||[]).reduce((s,t)=>s+trainKcal(t,k),0), base=baseBurn(k); return {ik,tk,base,out:base+tk,def:base+tk-ik}; }
@@ -555,7 +552,7 @@ let calMonth = null;
 function render(){
   const now = new Date(), k = keyOf(now), p = profile(), day = dayDoc(k);
   const dn = Math.max(1, dayDiff(PLAN_START, now)+1), left = Math.max(0, dayDiff(now, GRAD));
-  $("#day-n").textContent = "Dia "+dn; $("#countdown").textContent = left ? "Faltam "+left+(left>1?" dias":" dia")+" · 10/03" : "É hoje! 🎓";
+  $("#day-n").textContent = k<"2026-11-30" ? "Começa amanhã" : "Dia "+dn; $("#countdown").textContent = left ? "Faltam "+left+(left>1?" dias":" dia")+" · 10/03" : "É hoje! 🎓";
   // profile switch
   const seg=$("#seg"); seg.innerHTML="";
   Object.keys(Object.assign({},DEFAULT_PROFILES,profiles)).slice(0,2).forEach(id=>{ const b=document.createElement("button"); b.type="button";
@@ -697,8 +694,8 @@ function renderProgress(k){
     const s=dayStats(v);
     h+='<tr style="border-top:1.5px solid #D9D6CF"><td style="padding:8px 4px">'+d.getDate()+'/'+(d.getMonth()+1)+'</td><td>'+(v.water/1000).toFixed(1).replace(".",",")+'L</td><td>'+(s.ik?fmt(s.ik):"—")+'</td><td>'+(s.ik?fmt(s.def):"—")+'</td><td>'+(v.junk===true?"✓":v.junk===false?"×":"—")+'</td><td>'+(v.weight?kg(v.weight):"—")+'</td></tr>'; }
   $("#hist").innerHTML=h;
-  ["name","sex","age","height","start","goal","water","base"].forEach(f=>{ const el=$("#s-"+f); if(document.activeElement!==el) el.value = p[f]==null?"":p[f]; });
-  $("#s-base-hint").textContent = "Gasto base é o que você gasta num dia normal sem treino. "+(p.base?"Fixado em "+fmt(p.base)+" kcal.":"Automático: ~"+fmt(baseBurn(k))+" kcal (pelo peso, altura e idade). Deixe vazio para manter automático.");
+  ["name","start","goal","water","base"].forEach(f=>{ const el=$("#s-"+f); if(document.activeElement!==el) el.value = p[f]==null?"":p[f]; });
+  $("#s-base-hint").textContent = "Taxa basal fixa: o que o corpo gasta num dia sem treino. Os treinos somam em cima dela.";
 }
 function renderReminders(){
   const box=$("#rem-list"); if(box.childElementCount) return;
@@ -748,9 +745,9 @@ $("#ck-train").onclick=()=>{ if(!dayDoc(keyOf(new Date())).trains.length) addTra
 $("#weight-save").onclick=()=>{ const v=parseFloat(String($("#weight-in").value).replace(",",".")); if(!(v>30&&v<250)){ toast("Digite um peso válido"); return; }
   const k=keyOf(new Date()); dayDoc(k).weight=Math.round(v*10)/10; saveDay(k); render(); toast("Peso salvo"); };
 $("#s-save").onclick=()=>{ const p=Object.assign({},profile());
-  p.name=$("#s-name").value.trim()||p.name; p.sex=$("#s-sex").value;
-  ["age","height","start","goal","water"].forEach(f=>{ const v=parseFloat(String($("#s-"+f).value).replace(",",".")); if(v>0) p[f]=v; });
-  const b=parseFloat($("#s-base").value); p.base = b>0? b : null;
+  p.name=$("#s-name").value.trim()||p.name;
+  ["start","goal","water"].forEach(f=>{ const v=parseFloat(String($("#s-"+f).value).replace(",",".")); if(v>0) p[f]=v; });
+  const b=parseFloat($("#s-base").value); if(b>0) p.base = b;
   profiles[pid]=p; saveProfile(); render(); toast("Ajustes salvos"); };
 $("#cal-prev").onclick=()=>{ calMonth=new Date(calMonth.getFullYear(), calMonth.getMonth()-1, 1); render(); };
 $("#cal-next").onclick=()=>{ calMonth=new Date(calMonth.getFullYear(), calMonth.getMonth()+1, 1); render(); };
