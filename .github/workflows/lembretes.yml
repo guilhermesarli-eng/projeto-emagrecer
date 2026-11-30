@@ -5,21 +5,21 @@ on:
   schedule:
     - cron: "3 10 * * *"   # 07:03 mensagem do dia
     - cron: "3 13 * * *"   # 10:03 água
-    - cron: "3 15 * * *"   # 12:03 água + almoço
+    - cron: "3 14 * * *"   # 11:03 comer melhor (antes do almoço)
+    - cron: "3 15 * * *"   # 12:03 água
     - cron: "3 17 * * *"   # 14:03 água
-    - cron: "33 18 * * *"  # 15:33 sem besteira
-    - cron: "33 19 * * *"  # 16:33 água
-    - cron: "3 21 * * *"   # 18:03 água + treino
+    - cron: "3 18 * * *"   # 15:03 comer melhor (lanche)
+    - cron: "3 19 * * *"   # 16:03 água
+    - cron: "3 21 * * *"   # 18:03 água + comer melhor (jantar)
     - cron: "3 23 * * *"   # 20:03 água
-    - cron: "3 0 * * *"    # 21:03 último copo + cozinha fechada
-    - cron: "3 1 * * *"    # 22:03 remédio do cabelo
+    - cron: "3 1 * * *"    # 22:03 água + remédio do cabelo
   workflow_dispatch:
     inputs:
       tipo:
         description: "Qual lembrete enviar agora"
         type: choice
         default: teste
-        options: [teste, manha, agua, besteira, remedio]
+        options: [teste, manha, agua, comida, remedio]
 
 permissions:
   contents: write

@@ -69,15 +69,15 @@ function mensagemDoDia() {
 
 const PORCRON = {
   "3 10 * * *": "manha",
-  "3 13 * * *": ["agua", "Hora da água 💧 1 copo agora."],
-  "3 15 * * *": ["agua", "Antes do almoço: 1 copo d'água e prato com metade salada."],
-  "3 17 * * *": ["agua", "Água! Já bateu 1 litro e meio hoje?"],
-  "33 18 * * *": "besteira",
-  "33 19 * * *": ["agua", "Mais um copo d'água 💧"],
-  "3 21 * * *": ["agua", "Água e hora do treino. Já registrou o de hoje?"],
-  "3 23 * * *": ["agua", "Água! Faltam poucos copos pra meta."],
-  "3 0 * * *": ["agua", "Último copo do dia 💧 e cozinha fechada. Nada de beliscar."],
-  "3 1 * * *": "remedio",
+  "3 13 * * *": ["Água 💧", "Hora da água. 1 copo agora."],
+  "3 14 * * *": ["Almoço chegando 🥗", "Pensa no prato agora: metade salada, proteína, um pouco de arroz e feijão. Nada de fritura nem refri."],
+  "3 15 * * *": ["Água 💧", "1 copo agora. De preferência antes de comer."],
+  "3 17 * * *": ["Água 💧", "Já bateu 1 litro e meio hoje? Mais um copo."],
+  "3 18 * * *": ["Lanche da tarde 🍎", "Fruta, iogurte ou castanhas. Doce e salgadinho não. Vontade passa em 10 minutos."],
+  "3 19 * * *": ["Água 💧", "Mais um copo d'água."],
+  "3 21 * * *": ["Água + jantar 💧🍽️", "1 copo agora e já pensa no jantar: proteína e salada, sem besteira."],
+  "3 23 * * *": ["Água 💧", "Faltam poucos copos pra meta. Bebe agora."],
+  "3 1 * * *": ["Remédio + último copo 💊💧", "Minoxidil e o resto do cabelo, e o último copo d'água do dia. Depois marca no app."],
 };
 
 let item = CRON ? PORCRON[CRON] : (TIPO || "teste");
@@ -86,10 +86,10 @@ if (diasFaltam < 0) { console.log("Formatura já passou, nada a enviar."); proce
 
 let title, body, tag;
 const tipo = Array.isArray(item) ? item[0] : item;
-if (Array.isArray(item)) { title = "Água 💧"; body = item[1]; tag = "agua"; }
+if (Array.isArray(item)) { title = item[0]; body = item[1]; tag = CRON; }
 else if (tipo === "manha") { title = diaN >= 1 ? `Dia ${diaN} · faltam ${diasFaltam} dias` : "Bom dia!"; body = "Hoje é dia de dieta. " + mensagemDoDia(); tag = "manha"; }
 else if (tipo === "agua") { title = "Água 💧"; body = "Hora da água. 1 copo agora."; tag = "agua"; }
-else if (tipo === "besteira") { title = "Sem besteira 🚫🍫"; body = "Bateu fome de besteira? Água, fruta ou café. O terno está te esperando."; tag = "besteira"; }
+else if (tipo === "comida") { title = "Comer melhor 🥗"; body = "Próxima refeição: pensa no prato antes. Proteína, salada e nada de besteira."; tag = "comida"; }
 else if (tipo === "remedio") { title = "Remédio do cabelo 💊"; body = "Minoxidil e o resto. Depois marca no app."; tag = "remedio"; }
 else { title = "Mozão Saudável"; body = "Teste de notificação funcionando! 🎉"; tag = "teste"; }
 
