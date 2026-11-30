@@ -483,13 +483,14 @@ const REMINDERS = [
 
 /* ---------- data ---------- */
 const DEFAULT_PROFILES = {
-  gui:{name:"Gui", start:83, goal:75.5, water:3000, base:1867},
+  gui:{name:"Gui", start:84, goal:75.5, water:3000, base:1867},
   liz:{name:"Liz", start:65, goal:60, water:2500, base:1367}
 };
 let profiles = lsGet("pt_profiles", {});
 let days = lsGet("pt_days", {});
 let pid = lsGet("pt_pid", "gui");
 if(!DEFAULT_PROFILES[pid] && !profiles[pid]) pid = "gui";
+if(profiles.gui && +profiles.gui.start===83 && !profiles.gui.start84){ profiles.gui.start=84; profiles.gui.start84=true; }
 let db = null;
 const writeQ = {};
 let lastWater = [];
